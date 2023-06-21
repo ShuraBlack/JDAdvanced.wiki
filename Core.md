@@ -1,5 +1,5 @@
-# Core
-he Core package encompasses all primary classes and objects for the JDAvanced project.
+# Description
+The Core package encompasses all primary classes and objects for the JDAvanced project.
 
 ## CommandAction
 The CommandAction class is a simple Java class that represents an
@@ -14,13 +14,15 @@ action that can be performed by a command-line interface.
 |consumer|_Consumer(String)_|Object representing the action to be performed when the command is invoked. This object should take a single string argument representing any additional arguments that are passed to the command, and it should perform the desired action|
 
 ### Methods
+```java
+// Constructor
+CommandAction(String name, String description, Consumer<String> consumer);
 
-|signature|description|
-|-|-|
-|_void_ CommandAction(_String_ name, _String_ description, _Consumer(String)_ cunsumer)|Constructor|
-|_String_ getName()|Returns the "name" field|
-|_String_ getDescription()|Returns the "description" field|
-|_Consumer(String)_ getConsumer()|Returns the "consumer" function field|
+// Getter
+String getName();
+String getDescription();
+Consumer<String> getConsumer();
+```
 
 ### Use
 The CommandAction class can be registered during the creation of the UtilBuilder by using the "setCommandLineAction(...)" method, or it can be registered dynamically using the JDAUtil's "addAction" method.
@@ -49,7 +51,7 @@ The JDAUtil class is a Java class that allows interaction with a Discord bot and
 
 |Name|type|Description|
 |-|-|-|
-|LOGGER|_Logger_|Log4J logger, for intern use|
+|LOGGER|static _Logger_|Log4J logger, for intern use|
 |JDA|_JDA_|Bot Object from the JDA project|
 |handler|_EventHandler_|Handles incoming events and hand them off|
 |connectionPool|_ConnectionPool_|Manages Database connections|
@@ -57,11 +59,12 @@ The JDAUtil class is a Java class that allows interaction with a Discord bot and
 |commandActions|_List(CommandAction)_|Available Commands|
 
 ### Methods
-|signature|description|
-|-|-|
-|_JDA_ getJDA()|Returns the "JDA" static field|
-|_EventHandler_ getHandler()|EventHandler|Returns the "handler" field|
-|_ConnectionPool_ getConnectionPool()|Returns the "connectionPool" field|
+```java
+// Getter
+JDA getJDA();
+EventHandler getHandler();
+ConnectionPool getConnectionPool();
+```
 
 ### Use
 The JDAUtil class cant be instantiated directly. It needs to be built using the UtilBuilder. It serves as the central class of the project, holding the necessary objects.
@@ -72,19 +75,22 @@ The UtilBuilder class is a Java class that provides a way to create and configur
 ### Fields
 |Name|type|Description|
 |-|-|-|
-|LOGGER|_Logger_|Log4J logger, for intern use|
+|LOGGER|static _Logger_|Log4J logger, for intern use|
 |INIT|_boolean_|Flag that indicates whether the Config has been initialized|
 |JDAUtil|_JDAUtil_|Holds the JDAUtil Objects, which gets build|
 
 ### Methods
-|signature|description|
-|-|-|
-|_void_ init()|Loads the config.properties and initialize the AssetPool and the LocalData Object|
-|_UtilBuilder_ create()|Constructor|
-|_UtilBuilder_ addOnExit(_Consumer(String)_ task)|Adds an task which will be executed on application exit|
-|_UtilBuilder_ addDatabase()|Adds a database connection to the JDAUtil object that is being built by this UtilBuilder. It uses the configuration properties in "config.properties" to connect to the database and creates a ConnectionPool object to manage the connections|
-|_UtilBuilder_ setCommandLineAction(_CommenadAction..._)|Adds one or more CommandAction to the Util Object|
-|_JDAUtil_ build()|Builds and returns the JDAUtil object. This also starts the Commandline interface|
+```java
+// Essential (once before everything)
+static void init(); // Loads the config.properties and initialize the AssetPool and the LocalData Object
+
+// Building
+static UtilBuilder create();
+UtilBuilder addOnExit(Consumer<String> task); // Adds an task which will be executed on application exit
+UtilBuilder addDatabase(); // Adds Database with given credentials as specified in "config.properties"
+UtilBuilder setCommandLineAction(CommenadAction...); // Adds one or more CommandAction to the Util Object
+JDAUtil build(); // Finish building and starts Commandline Interface
+```
 
 ### Use
 The UtilBuilder class is essential for creating the JDAUtil object, which is required for further operations in the project.
@@ -115,7 +121,7 @@ JDAUtil util = UtilBuilder.create(builder, handler)
 ## EventHandler
 The EventHandler class is a utility class used to handle events that occur in a Discord bot.
 To bind it to a Listener from JDA, hold a reference to it and call the wanted onXXX function.
-> Check out the Default Listener from the #Listener Package
+> **HINT:** Check out the Default Listener from the #Listener Package
 
 ### Fields
 |Name|type|Description|
@@ -129,28 +135,42 @@ To bind it to a Listener from JDA, hold a reference to it and call the wanted on
 |lastCallUser|_Map(String, Map(String, Long))_|Map userID to Map with Identifier and Nanosec|
 
 ### Methods
-|signature|description|
-|-|-|
-|_EventHandler_ create()|Creates a new EventHandler object|
-|_EventHandler_ set(_String_ prefix, _boolean_ ignoreBotRequest)|Sets the given fields. Define prefix for regular messages and may ignore bot requests|
-|_EventHandler_ registerEvent(_InteractionSet..._ set)|Register Events, which contains EventWorker and InteractionSets|
-|_void_ onButtonEvent(_String_ identifier, _ButtonInteractionEvent_ event)|Handles the button event|
-|_void_ onGlobalSlashEvent(_String_ identifier, _SlashCommandInteractionEvent_ event)|Handles the global slash event|
-|_void_ onGuildSlashEvent(_String_ identifier, _SlashCommandInteractionEvent_ event)|Handles the guild slash event|
-|_void_ onModalEvent(_String_ identifier, _ModalInteractionEvent_ event)|Handles the modal event|
-|_void_ onPrivateChannelEvent(_String_ identifier, _MessageReceivedEvent_ event)|Handles the private message received event|
-|_void_ onPublicChannelEvent(_String_ identifier, _MessageReceivedEvent_ event)|Handles the guild message received event|
-|_void_ onPrivateReactionEvent(_String_ identifier, _MessageReactionAddEvent_ event)|Handles the private reaction add event|
-|_void_ onPublicReactionEvent(_String_ identifier, _MessageReactionAddEvent_ event)|Handles the guild reaction add event|
-|_void_ onStringSelectionMenuEvent(_String_ identifier, _StringSelectionInteractionEvent_ event)|Handles the string selection menu event|
-|_void_ onEntitySelectionMenuEvent(_String_ identifier, _EntitySelectionInteractionEvent_ event)|Handles the entity selection menu event|
-|_void_ onGuildUserContextEvent(_String_ identifier, _UserContextInteractionEvent_ event)|Handles the guild user context event|
-|_void_ onGlobalUserContextEvent(_String_ identifier, _UserContextInteractionEvent_ event)|Handles the user context event|
-|_void_ onGuildMessageContextEvent(_String_ identifier, _MessageContextInteractionEvent_ event)|Handles the guild message context event|
-|_void_ onGlobalMessageContextEvent(_String_ identifier, _MessageContextInteractionEvent_ event)|Handles the message context event|
-|_Map(String, Long)_ getLastCallGlobal()|Returns the "lastCallGlobal" field|
-|_Map(String,Map(String,Long)) getLastCallUser()|Return the "lastCallUser" field|
-|_void_ clearCooldowns()|Clears all existing cooldowns|
+```java
+// Building
+static EventHandler create();
+EventHandler set(String prefix, boolean ignoreBotRequest);
+EventHandler registerEvent(InteractionSet... sets); // Register the created EventWorker with activ functions
+
+// on..Events
+void onButtonEvent(String identifier, ButtonInteractionEvent event);
+
+void onModalEvent(String identifier, ModalInteractionEvent event);
+
+void onGlobalSlashEvent(String identifier, SlashCommandInteractionEvent event);
+void onGuildSlashEvent(String identifier, SlashCommandInteractionEvent event);
+
+void onPublicChannelEvent(String identifier, MessageReceivedEvent event);
+void onPrivateChannelEvent(String identifier, MessageReceivedEvent event);
+
+void onPublicReactionEvent(String identifier, MessageReactionAddEvent event);
+void onPrivateReactionEvent(String identifier, MessageReactionAddEvent event);
+
+void onStringSelectionMenuEvent(String identifier, StringSelectionInteractionEvent event);
+void onEntitySelectionMenuEvent(String identifier, EntitySelectionInteractionEvent event);
+
+void onGlobalUserContextEvent(String identifier, UserContextInteractionEvent event);
+void onGuildUserContextEvent(String identifier, UserContextInteractionEvent event);
+
+void onGlobalMessageContextEvent(String identifier, MessageContextInteractionEvent event);
+void onGuildMessageContextEvent(String identifier, MessageContextInteractionEvent event);
+
+// Getter
+Map<String, Long> getLastCallGlobal();
+Map<String, Map<String, Long>> getLastCallUser();
+
+// Extra
+void clearCooldowns(); // Clears all existing cooldowns
+```
 
 All "onXXX" functions will dispatch the given events with the _scheduling.Dispatcher_. Make sure your EventWorker are capable of multithreading and consistency.
 
@@ -163,8 +183,8 @@ EventHandler handler = EventHandler
     .registerEvent(
         new InteractionSet().create(
             new EventWorkerA(),
-            Interaction.create(GLOBAL_SLASH, "identifier").setGlobalCD(30),
-            Interaction.create(GUILD_SLASH, "identifier")
+            Interaction.create(Type.GLOBAL_SLASH, "identifier").setGlobalCD(30),
+            Interaction.create(Type.GUILD_SLASH, "identifier")
         )
     )
 ```
@@ -183,4 +203,208 @@ public class DefaultInteractionReceiver extends ListenerAdapter {
         handler.onModalEvent(event.getModalId(), event);
     }
 }
+```
+
+## EventWorker
+The EventWorker cant be instantiated directly and should be extended
+by an event proccessing class. Alternative you can extend the EventWorker to add other optional functions, which arent supported (This is also needed if you extend the EventHandler).<br><br>
+Override the desired event process function and register your worker with the EventHandler#registerEvent(_InteractionSet..._).<br>
+> **HINT:** This class will throw a ImplementationException if the methid gets called, but isnt implemented probably or stil calls the super() function.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|MSG|_String_|static, Error message if you do not implement an activ function correctly|
+
+### Methods
+```java
+// Button
+void processButtonEvent(Member member, MessageChannelUnion channel, String compID, ButtonInteractionEvent event)
+
+// Modal
+void processModalEvent(Member member, MessageChannelUnion channel, String compID, ModalInteractionEvent event)
+
+// Slash
+void processGlobalSlashEvent(User user, PrivateChannel channel, String name, SlashCommandInteractionEvent event)
+void processGuildSlashEvent(Member member, MessageChannelUnion channel, String name, SlashCommandInteractionEvent event)
+
+// Regular Message
+void processPublicChannelEvent(Member member, MessageChannelUnion channel, String message, MessageReceivedEvent event)
+void processPrivateChannelEvent(User user, PrivateChannel channel, String message, MessageReceivedEvent event)
+
+// Reaction Add
+void processPublicReactionEvent(Member member, MessageChannelUnion channel, String name, MessageReactionAddEvent event)
+void processPrivateReactionEvent(User user, PrivateChannel channel, String name, MessageReactionAddEvent event)
+
+// Select Menu
+void processStringSelectEvent(Member member, MessageChannelUnion channel, String compID, StringSelectInteractionEvent event)
+void processEntitySelectEvent(Member member, MessageChannelUnion channel, String compID, EntitySelectInteractionEvent event)
+
+// User Context
+void processGlobalUserContextEvent(User source, User target, String compID, UserContextInteractionEvent event)
+void processGuildUserContextEvent(Member source, Member target, String compID, UserContextInteractionEvent event)
+
+// Message context
+void processGlobalMessageContexEvent(User user, MessageChannelUnion channel, String compID, MessageContextInteractionEvent event)
+void processGuildMessageContextEvent(Member member, MessageChannelUnion channel, String compID, MessageContextInteractionEvent event)
+```
+
+### Use
+Simply override the EventWorker and use it in a InteractionSet to register its features.
+
+```java
+public Worker extends EventWorker {
+    @Override
+    public void processButtonEvent(...) {
+        // Your processing
+    }
+}
+```
+```java
+EventHandler handler = EventHandler
+    .create()
+    .registerEvent(
+        InteractionSet().create(
+            new Worker(),
+            Interaction.create(Type.BUTTON, "identifier")
+        )
+    )
+```
+
+## Type
+Defines available types of events, which can be handled by the EventHandler.
+
+Currently supported are:<br>
+```
+BUTTON,
+GLOBAL_SLASH,
+GUILD_SLASH,
+GLOBAL_USER_CONTEXT,
+GUILD_USER_CONTEXT,
+GLOBAL_MSG_CONTEXT,
+GUILD_MSG_CONTEXT,
+MODAL,
+PRIVATE_CHANNEL,
+PUBLIC_CHANNEL,
+PRIVATE_REACTION,
+PUBLIC_REACTION,
+ENTITY_SELECTION,
+STRING_SELECTION
+```
+
+## Interaction
+The Interaction class is a utility class that allows you to define interactions for a given EventWorker.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|NO_COOLDOWN|static _int_|Represents disabled cooldown|
+|type|_Type_|Specifies the Type of the Event|
+|identifier|_String_|Identify the interaction and is prefixed with the type of the interaction|
+|channelRestriction|_List(String)_|List of channelIDs where the interaction is allowed to be used, Empty List means any Channel|
+|globalCooldown|long|The global cooldown for the interaction (sec)|
+|userCooldown|long|The user cooldown for the interaction (sec)|
+
+### Methods
+```java
+// Building
+static Interaction create(Type type, String identifier); // Auto adds Prefix on Regular messages
+
+// Options
+Interaction setGlobalCD(long globalCooldownSec);
+Interaction setUserCD(long userCooldownSec);
+Interaction setChannelRestriction(List<String> channelIDs);
+
+// Getter
+Type getType();
+String getIdentifier();
+List<String> getChannelRestriction();
+long getGlobalCooldown();
+long getUserCooldown();
+```
+
+### Use
+```java
+Interaction interaction = Interaction.create(Type.MODAL, "identifier")
+    .setGlobalCD(30)
+    .setUserCD(60)
+    // List.of() is available with Java 11
+    .setChannelRestriction(List.of("975523939650510868","975523995497660466"))
+```
+
+## InteractionSet
+The InteractionSet class is a utility class that stores a list of Interaction objects and an associated EventWorker object.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|worker|EventWorker|The EventWorker Object associated with all Interactions|
+|interactions|List(Interaction)|The List of Interaction Objects stored|
+
+### Methods
+```java
+// building
+static InteractionSet create(EventWorker worker, Interaction... interactions);
+
+// Getter
+List<Interaction> getInteractions();
+EventWorker getWorker();
+```
+
+### Use
+```java
+InteractionSet().create(
+            new Worker(),
+            Interaction.create(Type.BUTTON, "identifier")
+        )
+```
+
+## Dispatcher
+The Dispatcher class handles scheduling and dispatching of tasks using a combination of a scheduler for time-based tasks and a service executor for asynchronous tasks.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|LOGGER|static _Logger_|Log4J logger, for intern use|
+|SCHEDULAR|static _Schedular_|For Time-based Tasks|
+|SERVICE|static _ThreadPoolExecutor_|For asynchronous Tasks|
+|TASKS|static _Map(String, String)_|Tracking scheduled Tasks|
+
+### Methods
+```java
+// General
+static void shutdownService(); // Clean closing of schedular and threads
+
+// Tasks
+static void dispatch(Runnable tasks);
+static void scheduleCronTask(String timePattern, String name, Runnable task);
+static void descheduleCronTask(String name);
+
+// Getter
+static Map<String, String> getTasks();
+static ThreadPoolExecutor getThreadPool();
+static ThreadFactory getThreadFactory();
+```
+> **HINT:** Check out [Cron4J](https://www.sauronsoftware.it/projects/cron4j/manual.php) for time pattern examples
+
+### Use
+```java
+// Create Runnable or lambda to dispatch
+Runnable task = new Runnable() {
+    @Override
+    public void run() {
+    // ...
+    }
+};
+Dispatcher.dispatch(task);
+
+Dispatcher.dispatch(()-> {
+    // ...
+});
+
+// Schedule CronJob (Run every day a week, at 1am)
+Dispatcher.scheduleCronTask("0 1 * * 1-7", "Task", () -> {});
+
+// Deschedule CronJob
+Dispatcher.descheduleCronTask("Task");
 ```

@@ -1,7 +1,7 @@
 # JDAdvanced Wiki
 Welcome to the JDAdvanced Wiki. This wiki will explains all included Objects and functions, which are available to the end-user.
 
-## JDAdvanced
+# JDAdvanced
 JDAvanced is an extension created by fans(me) that enhances the functionality of the popular Java Discord API Wrapper, 
 [JDA](https://github.com/discord-jda/JDA). It provides additional features to simplify bot building, event creation, and database/SQL handling, among others.
 > ❗️Disclaimer: As mentioned earlier, this project is solely a "fan-made" creation of mine. I am an eighth-semester student pursuing a degree in applied computer science.
@@ -31,7 +31,7 @@ All dependencies are managed by [Maven](https://maven.apache.org)
 ## Packages
 - **core** -> Main classess of the project
 - **listener** -> Default implementation of Listener
-- **mapping** -> Maps multiple Identifiers to one
+- **mapping** -> Maps multiple Identifiers to one and gives an easier way to interact with commands
 - **sql** -> FluentSQL, SQLRequest & Connectionpool
 
 ## Download
@@ -90,12 +90,12 @@ final EventHandler handler = EventHandler.create()
   // Set Prefix for Messages and boolean for ingoreBotRequests
   .set(EventHandler.DEFAULT_PREFIX, true)
   .registerEvent(
-    new InteractionSet().create(
+    InteractionSet().create(
       new EventWorkerA(),
       Interaction.create(GLOBAL_SLASH, "identifier").setGlobalCD(30),
       Interaction.create(GUILD_SLASH, "identifier")
     ),
-    new InteractionSet().create(
+    InteractionSet().create(
       new EventWorkerB(),
       Interaction.create(GLOBAL_SLASH, "identifier").setUserCD(10),
       Interaction.create(GUILD_SLASH, "identifier").setChannelRestriction(List.of(...))

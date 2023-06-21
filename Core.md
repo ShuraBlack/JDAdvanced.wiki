@@ -85,7 +85,8 @@ The UtilBuilder class is a Java class that provides a way to create and configur
 static void init(); // Loads the config.properties and initialize the AssetPool and the LocalData Object
 
 // Building
-static UtilBuilder create();
+static UtilBuilder createDefault();
+static UtilBuilder create(JDABuilder builder, EventHandler handler);
 UtilBuilder addOnExit(Consumer<String> task); // Adds an task which will be executed on application exit
 UtilBuilder addDatabase(); // Adds Database with given credentials as specified in "config.properties"
 UtilBuilder setCommandLineAction(CommenadAction...); // Adds one or more CommandAction to the Util Object
@@ -103,12 +104,12 @@ UtilBuilder.init();
 JDABuilder builder = JDABuilder.createDefault(Config.getConfig("access_token"));
 
 // Create an EventHandler Object to handle the JDA events
-EventHandler handler = EventHandler.create();
+EventHandler handler = EventHandler.createDefault();
 
 // Use the UtilBuilder to create a JDAUtil object for the Discord bot
 JDAUtil util = UtilBuilder.create(builder, handler)
     // Add a database connection to the JDAUtil object
-    .addDataBase()
+    .addDatabase()
     // Add some command-line actions to the JDAUtil object
     .setCommandLineAction(
         new CommandAction("say-hello", "Says 'Hello, World!'", (String args) -> System.out.println("Hello, World!")),
@@ -137,8 +138,8 @@ To bind it to a Listener from JDA, hold a reference to it and call the wanted on
 ### Methods
 ```java
 // Building
-static EventHandler create();
-EventHandler set(String prefix, boolean ignoreBotRequest);
+static EventHandler createDefault();
+static EventHandler create(String prefix, boolean ignoreBotRequest);
 EventHandler registerEvent(InteractionSet... sets); // Register the created EventWorker with activ functions
 
 // on..Events
@@ -167,6 +168,7 @@ void onGuildMessageContextEvent(String identifier, MessageContextInteractionEven
 // Getter
 Map<String, Long> getLastCallGlobal();
 Map<String, Map<String, Long>> getLastCallUser();
+static String getPREFIX();
 
 // Extra
 void clearCooldowns(); // Clears all existing cooldowns
@@ -407,4 +409,36 @@ Dispatcher.scheduleCronTask("0 1 * * 1-7", "Task", () -> {});
 
 // Deschedule CronJob
 Dispatcher.descheduleCronTask("Task");
+```
+
+## Dispatcher
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|LOGGER|static _Logger_|Log4J logger, for intern use|
+|ASSETS|static _Map(String, String)_| Holds the Assets link or path|
+|FILE_ASSETS|static _Map(String, File)_| Holds the Assets file|
+|ASSETS_FILE|static _String_|Name of the assets file|
+
+### Methods
+```java
+static void init(); // Will be called with UtilBuilder.init()
+
+// Access
+// Local files need to be specified with an "file" and paths or links with an "url"
+static boolean add(String name, String source);
+static boolean remove(String name);
+static String get(String name);
+static File getFile(String name);
+```
+
+### Use
+```java
+// Init
+UtilBuilder.init();
+
+String urlImg = AssetPool.get("url_some");
+
+File img = AssetPool.getFile("file_some");
 ```

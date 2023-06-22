@@ -37,4 +37,7 @@
 <details>
   <summary>SQL</summary>
   
+  - [ConnectionPool](https://github.com/ShuraBlack/JDAdvanced/wiki/SQL#connectionpool)
+  - [SQLRequest](https://github.com/ShuraBlack/JDAdvanced/wiki/SQL#sqlrequest)
+  - [FluentSqlBuilder](https://github.com/ShuraBlack/JDAdvanced/wiki/SQL#sqlrequest)
 </details>

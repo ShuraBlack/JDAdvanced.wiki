@@ -411,7 +411,9 @@ Dispatcher.scheduleCronTask("0 1 * * 1-7", "Task", () -> {});
 Dispatcher.descheduleCronTask("Task");
 ```
 
-## Dispatcher
+## AssetPool
+The AssetPool class is a utility class that provides a pool of assets, such as images/Paths/Links,
+that can be accessed by their names.
 
 ### Fields
 |Name|type|Description|
@@ -441,4 +443,158 @@ UtilBuilder.init();
 String urlImg = AssetPool.get("url_some");
 
 File img = AssetPool.getFile("file_some");
+```
+
+## Config
+The Config class is a simple Java class that provides a way to read configuration properties from a file.
+Config will automatically fetch an config.properties file on UtilBuilder.init() and will provide
+properties for the project.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|CONFIGS|_Properties_|A Properties object that stores the configuration properties that are loaded from the "config.properties" file|
+
+### Methods
+```java
+// General
+static void loadConfig();
+
+// Access
+static String getConfig(String name);
+```
+
+### Use
+```java
+// Load the configuration properties from the "config.properties" file
+Config.loadConfig();
+
+// Get the value of the "access_token" property
+String accessToken = Config.getConfig("access_token");
+
+// Use the access token to connect to a service
+JDABuilder builder = JDABuilder.createDefault(accessToken);
+```
+
+## FileUtil
+The FileUtil class is a utility class that provides helper methods for working with files.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|LOGGER|static _Logger_|Log4J logger, for intern use|
+
+### Methods
+```java
+static Properties loadProperties(String path);
+static void saveProperties(String path, String header, Properties properties);
+static JSONObject loadJson(String path);
+static FileUpload toFileUpload(File file, String name);
+static Image loadImage(String path);
+```
+
+### Use
+```java
+// Fetch Data
+Properties properties = loadProperties("prop.properties");
+
+properties.setProperty("some","prop");
+
+saveProperties("prop.properties","Header Info",properties);
+
+// Convert to uploadable file
+FileUpload fileUpload = toFileUpload(AssetPool.getFile("file_some"), "some.png");
+```
+
+## LocalData
+he LocalData class is a utility class that provides methods for getting and setting various Discord-related data such as category, channel, and message IDs, as well as webhook links and emoji IDs. This data is stored in properties files and loaded into memory when the LocalData class is initialized.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|LOGGER|static _Logger_|Log4J Logger, for intern use|
+|TEMPS|static _Properties_|Temporary properties|
+|CATEGORYIDS|static _Properties_|Map for categoryID data|
+|CHANNELIDS|static _Properties_|Map for channelID data|
+|MESSAGEIDS|static _Properties_|Map for messageID data|
+|WEBHOOKS|static _Properties_|Map for webhook URLs data|
+|EMOJIIDS|static _Properties_|Map for emojiID data|
+|ROLEIDS|static _Properties_|Map for roleID data|
+|TEMP_FILE|static _String_|Name of the temp file|
+
+### Methods
+```java
+// General
+static void init(); // Will be called with UtilBuilder.init()
+
+// Temp
+saveTempValue(String key, String value);
+deleteTempValue(String key);
+getTmp(String key);
+
+// Getter
+getCategoryID(String name);
+getChannelID(String name);
+getMessageID(String name);
+getWebHookLink(String name);
+getEmojiID(String name);
+getRoleID(String name);
+
+// Fetch
+fetchCategories(Guild guild);
+fetchChannels(Guild guild);
+fetchEmojis(Guild guild);
+fetchRoles(Guild guild);
+
+// Extra
+static void getServerEmojis(Guild guild); // Prints all cached Emojis from guild
+static void getServerRoles(Guild guild); // Prints all cached Roles from guild
+```
+
+### Use
+```java
+
+// Dynamic storing with tmp
+saveTmpValue("very","important");
+
+// If IDs needed
+send.embedMessage(LocalData.getChannelID("someChannel"), msg).queue();
+
+// Fetch and store locally
+Guild guild = JDA.getGuildById(LocalData.getTmp("guild"));
+fetchCategories(guild);
+```
+
+## ServerUtil
+The ServerUtil class provides utility methods for working with Discord servers.
+
+### Fields
+|Name|type|Description|
+|-|-|-|
+|GLOBAL_LOGGER|Logger|Log4J, for global/general use|
+|DEFAULT_COLOR|static _int_| Color as int rgb|
+|GREEN|static _int_| Color as int rgb|
+|RED|static _int_| Color as int rgb|
+|BLUE|static _int_| Color as int rgb|
+|GOLD|static _int_| Color as int rgb|
+|BOOST|static _int_| Color as int rgb|
+
+### Methods
+```java
+static boolean hasRole(Member member, String RoleID);
+static void senWebHookMessage(String webHookLink, WebhookEmbedBuilder builder);
+```
+
+### Use
+```java
+// Styling
+EmbedBuilder embedBuilder = new EmbedBuilder();
+embedBuilder.setColor(ServerUtil.GREEN);
+
+// Check
+boolean check = hasRole(member, LocalData.getRoleID("someRole"));
+
+// Webhook
+WebhookBuilder ...;
+sendWebHookMessage(LocalData.getWebhookLink("webhook"), builder);
 ```

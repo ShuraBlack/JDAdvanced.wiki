@@ -31,6 +31,8 @@
 <details>
   <summary>Mapping</summary>
   
+  - [CommandMapper](https://github.com/ShuraBlack/JDAdvanced/wiki/Mapping#commandmapper)
+  - [MultiKeyMap](https://github.com/ShuraBlack/JDAdvanced/wiki/Mapping#multikeymap)
 </details>
 <details>
   <summary>SQL</summary>

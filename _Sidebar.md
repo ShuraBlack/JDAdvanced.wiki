@@ -11,6 +11,9 @@
   - [Interaction](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#interaction)
   - [InteractionSet](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#interaction)
   - [Dispatcher](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#dispatcher)
+  - [AssetPool](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#assetpool)
+  - [FileUtil](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#fileutil)
+  - [ServerUtil](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#serverutil)
 </details>
 <details>
   <summary>Listener</summary>

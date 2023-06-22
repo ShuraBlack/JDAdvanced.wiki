@@ -18,7 +18,11 @@
 <details>
   <summary>Listener</summary>
   
-
+  - [DefaultInteractionReceiver](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultinteractionreceiver)
+  - [DefaultMessageReceiver](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultmessagereceiver)
+  - [DefaultReactionReceiver](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultreactionreceiver)
+  - [DefaultSlashReceiver](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultreactionreceiver)
+  - [Others](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultreactionreceiver)
 </details>
 <details>
   <summary>Mapping</summary>

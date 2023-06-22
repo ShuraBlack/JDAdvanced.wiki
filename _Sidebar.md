@@ -1,5 +1,7 @@
 # Overview
-- Core
+<details>
+  <summary>Core</summary>
+  
   - [CommandAction](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#commandaction)
   - [JDAUtil](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#jdautil)
   - [UtilBuilder](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#utilbuilder)
@@ -9,8 +11,17 @@
   - [Interaction](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#interaction)
   - [InteractionSet](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#interaction)
   - [Dispatcher](https://github.com/ShuraBlack/JDAdvanced/wiki/Core#dispatcher)
-- Listener
-  -
-- mapping
-  -
-- sql
+</details>
+<details>
+  <summary>Listener</summary>
+  
+
+</details>
+<details>
+  <summary>Mapping</summary>
+  
+</details>
+<details>
+  <summary>SQL</summary>
+  
+</details>

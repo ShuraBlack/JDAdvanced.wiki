@@ -29,6 +29,11 @@
   - [Others](https://github.com/ShuraBlack/JDAdvanced/wiki/Listener#defaultreactionreceiver)
 </details>
 <details>
+  <summary>Localization</summary>
+  
+  - [Language](https://github.com/ShuraBlack/JDAdvanced/wiki/Localization#language)
+</details>
+<details>
   <summary>Mapping</summary>
   
   - [CommandMapper](https://github.com/ShuraBlack/JDAdvanced/wiki/Mapping#commandmapper)

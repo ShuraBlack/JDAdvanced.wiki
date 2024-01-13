@@ -347,6 +347,7 @@ The InteractionSet class is a utility class that stores a list of Interaction ob
 ```java
 // building
 static InteractionSet create(EventWorker worker, Interaction... interactions);
+static List<InteractionSet> fromJson(String path);
 
 // Getter
 List<Interaction> getInteractions();
@@ -355,10 +356,40 @@ EventWorker getWorker();
 
 ### Use
 ```java
-InteractionSet().create(
+InteractionSet.create(
             new Worker(),
             Interaction.create(Type.BUTTON, "identifier")
         )
+# or
+List<InteractionSet> list = InteractionSet.fromJson("path/to/file.json");
+```
+The use of InteractionSets from a json file requires following structure:
+```json
+{"interactionSets": [{
+    "worker": "de.shurablack.core.event.Test",
+    "interactions": [
+        {
+            "identifier": "identifier",
+            "globalCooldown": 1000,
+            "userCooldown": 1000,
+            "type": "BUTTON",
+            "channelRestriction": [
+                "channelID",
+                "channelID"
+            ]
+        },
+        {
+            "identifier": "identifier",
+            "globalCooldown": -1,
+            "userCooldown": -1,
+            "type": "MODAL",
+            "channelRestriction": [
+                "channelID",
+                "channelID"
+            ]
+        }
+    ]
+}]}
 ```
 
 ## Dispatcher

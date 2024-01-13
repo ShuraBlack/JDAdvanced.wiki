@@ -140,7 +140,9 @@ To bind it to a Listener from JDA, hold a reference to it and call the wanted on
 // Building
 static EventHandler createDefault();
 static EventHandler create(String prefix, boolean ignoreBotRequest);
-EventHandler registerEvent(InteractionSet... sets); // Register the created EventWorker with activ functions
+EventHandler registerEvent(InteractionSet... sets); // Register the created EventWorker with active functions
+EventHandler registerEvent(List<InteractionSet> sets); // Register the created EventWorker with active functions
+void registerEventSubRoutine(InteractionSet os); // Private Helper Method
 
 // on..Events
 void onButtonEvent(String identifier, ButtonInteractionEvent event);
